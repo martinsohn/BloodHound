@@ -263,7 +263,7 @@ RETURN p\nLIMIT 1000`,
         ],
     },
     {
-        subheader: 'Active Directory Hygiene',
+        subheader: 'Hygiene',
         category: categoryAD,
         queries: [
             {
@@ -422,7 +422,7 @@ RETURN p\nLIMIT 1000`,
         ],
     },
     {
-        subheader: 'Azure Hygiene',
+        subheader: 'Hygiene',
         category: categoryAzure,
         queries: [
             {

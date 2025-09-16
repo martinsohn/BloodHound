@@ -43,8 +43,7 @@ describe('QuerySearchFilter', () => {
 
     const testCategories = [
         'Active Directory Certificate Services',
-        'Active Directory Hygiene',
-        'Azure Hygiene',
+        'Hygiene',
         'Cross Platform Attack Paths',
         'Dangerous Privileges',
         'General Information',
