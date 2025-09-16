@@ -33,7 +33,7 @@ const highPrivilegedRoleDisplayNameRegex =
 
 export const CommonSearches: CommonSearchType[] = [
     {
-        subheader: 'Domain Information',
+        subheader: 'General Information',
         category: categoryAD,
         queries: [
             {
@@ -344,7 +344,7 @@ RETURN p\nLIMIT 1000`,
         ],
     },
     {
-        subheader: 'General',
+        subheader: 'General Information',
         category: categoryAzure,
         queries: [
             {
