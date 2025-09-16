@@ -377,6 +377,11 @@ RETURN p\nLIMIT 1000`,
                 description: '',
                 query: `MATCH p = (:AZUser)-[:AZMemberOf]->(:AZGroup)-[:AZRoleApprover]->(:AZRole)\nRETURN p LIMIT 100`,
             },
+            {
+                name: 'All service principals with Microsoft Graph App Role assignments',
+                description: '',
+                query: `MATCH p=(:AZServicePrincipal)-[:AZMGAppRoleAssignment_ReadWrite_All|AZMGApplication_ReadWrite_All|AZMGDirectory_ReadWrite_All|AZMGGroupMember_ReadWrite_All|AZMGGroup_ReadWrite_All|AZMGRoleManagement_ReadWrite_Directory|AZMGServicePrincipalEndpoint_ReadWrite_All]->(:AZServicePrincipal)\nRETURN p\nLIMIT 1000`,
+            },
         ],
     },
     {
@@ -406,18 +411,13 @@ RETURN p\nLIMIT 1000`,
         ],
     },
     {
-        subheader: 'Microsoft Graph',
+        subheader: 'Dangerous Privileges',
         category: categoryAzure,
         queries: [
             {
                 name: 'All service principals with Microsoft Graph privilege to grant arbitrary App Roles',
                 description: '',
                 query: `MATCH p=(:AZServicePrincipal)-[:AZMGGrantAppRoles]->(:AZTenant)\nRETURN p\nLIMIT 1000`,
-            },
-            {
-                name: 'All service principals with Microsoft Graph App Role assignments',
-                description: '',
-                query: `MATCH p=(:AZServicePrincipal)-[:AZMGAppRoleAssignment_ReadWrite_All|AZMGApplication_ReadWrite_All|AZMGDirectory_ReadWrite_All|AZMGGroupMember_ReadWrite_All|AZMGGroup_ReadWrite_All|AZMGRoleManagement_ReadWrite_Directory|AZMGServicePrincipalEndpoint_ReadWrite_All]->(:AZServicePrincipal)\nRETURN p\nLIMIT 1000`,
             },
         ],
     },

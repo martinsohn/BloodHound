@@ -50,7 +50,6 @@ describe('QuerySearchFilter', () => {
         'Domain Information',
         'General',
         'Kerberos Interaction',
-        'Microsoft Graph',
         'NTLM Relay Attacks',
         'Shortest Paths',
     ];
