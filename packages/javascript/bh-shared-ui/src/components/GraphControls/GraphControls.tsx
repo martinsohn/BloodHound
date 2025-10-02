@@ -28,7 +28,7 @@ import capitalize from 'lodash/capitalize';
 import isEmpty from 'lodash/isEmpty';
 import { useRef, useState } from 'react';
 import { useExploreParams } from '../../hooks';
-import { exportToJson } from '../../utils/exportGraphData';
+import { exportToJson, exportToMitreAttack } from '../../utils/exportGraphData';
 import GraphButton from '../GraphButton';
 import GraphMenu from '../GraphMenu';
 import SearchCurrentNodes, { FlatNode } from '../SearchCurrentNodes';
@@ -150,6 +150,9 @@ function GraphControls<T extends readonly string[]>(props: GraphControlsProps<T>
                 <GraphMenu label='Export'>
                     <MenuItem onClick={() => exportToJson(jsonData)} disabled={isEmpty(jsonData)}>
                         JSON
+                    </MenuItem>
+                    <MenuItem onClick={() => exportToMitreAttack(jsonData)} disabled={isEmpty(jsonData)}>
+                        MITRE ATT&CK
                     </MenuItem>
                 </GraphMenu>
 
