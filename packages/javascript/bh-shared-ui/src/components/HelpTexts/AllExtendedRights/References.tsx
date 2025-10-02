@@ -15,65 +15,73 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['AllExtendedRights'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+            link: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+        },
+        {
+            label: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+            link: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+            link: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+        },
+        {
+            label: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+            link: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+        },
+        {
+            label: 'https://github.com/CravateRouge/bloodyAD',
+            link: 'https://github.com/CravateRouge/bloodyAD',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+            link: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+        },
+        {
+            label: 'https://github.com/ly4k/Certipy',
+            link: 'https://github.com/ly4k/Certipy',
+        },
+        {
+            label: 'https://github.com/GhostPack/Certify',
+            link: 'https://github.com/GhostPack/Certify',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=z8thoG7gPd0'>
-                https://www.youtube.com/watch?v=z8thoG7gPd0
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=z8thoG7gPd0'>
-                https://www.youtube.com/watch?v=z8thoG7gPd0
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword'>
-                https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword'>
-                https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt'>
-                https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/CravateRouge/bloodyAD'>
-                https://github.com/CravateRouge/bloodyAD
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync'>
-                https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/ly4k/Certipy'>
-                https://github.com/ly4k/Certipy
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Certify'>
-                https://github.com/GhostPack/Certify
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

@@ -15,28 +15,45 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['DumpSMSAPassword'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://simondotsh.com/infosec/2022/12/12/assessing-smsa.html',
+            link: 'https://simondotsh.com/infosec/2022/12/12/assessing-smsa.html',
+        },
+        {
+            label: 'https://www.ired.team/offensive-security/credential-access-and-credential-dumping/dumping-lsa-secrets',
+            link: 'https://www.ired.team/offensive-security/credential-access-and-credential-dumping/dumping-lsa-secrets',
+        },
+        {
+            label: 'https://github.com/gentilkiwi/mimikatz',
+            link: 'https://github.com/gentilkiwi/mimikatz',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://simondotsh.com/infosec/2022/12/12/assessing-smsa.html'>
-                https://simondotsh.com/infosec/2022/12/12/assessing-smsa.html
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.ired.team/offensive-security/credential-access-and-credential-dumping/dumping-lsa-secrets'>
-                https://www.ired.team/offensive-security/credential-access-and-credential-dumping/dumping-lsa-secrets
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/gentilkiwi/mimikatz'>
-                https://github.com/gentilkiwi/mimikatz
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

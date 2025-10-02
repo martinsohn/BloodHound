@@ -14,20 +14,43 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Link } from '@mui/material';
-import { FC } from 'react';
+import { Box, Link } from '@mui/material';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['GPLink'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://wald0.com/?p=179',
+            link: 'https://wald0.com/?p=179',
+        },
+        {
+            label: 'https://blog.cptjesus.com/posts/bloodhound15',
+            link: 'https://blog.cptjesus.com/posts/bloodhound15',
+        },
+    ];
     return (
-        <>
-            <Link target='_blank' rel='noopener noreferrer' href='https://wald0.com/?p=179'>
-                https://wald0.com/?p=179
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://blog.cptjesus.com/posts/bloodhound15'>
-                https://blog.cptjesus.com/posts/bloodhound15
-            </Link>
-        </>
+        <Box sx={{ overflowX: 'auto' }}>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
+        </Box>
     );
 };
 

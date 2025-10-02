@@ -15,21 +15,41 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['SyncLAPSPassword'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/simondotsh/DirSync',
+            link: 'https://github.com/simondotsh/DirSync',
+        },
+        {
+            label: 'https://simondotsh.com/infosec/2022/07/11/dirsync.html',
+            link: 'https://simondotsh.com/infosec/2022/07/11/dirsync.html',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/simondotsh/DirSync'>
-                https://github.com/simondotsh/DirSync
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://simondotsh.com/infosec/2022/07/11/dirsync.html'>
-                https://simondotsh.com/infosec/2022/07/11/dirsync.html
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

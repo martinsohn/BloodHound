@@ -15,130 +15,101 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['WriteOwner'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'http://www.selfadsi.org/deep-inside/ad-security-descriptors.htm',
+            link: 'http://www.selfadsi.org/deep-inside/ad-security-descriptors.htm',
+        },
+        {
+            label: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+            link: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+        },
+        {
+            label: 'https://github.com/GhostPack/Rubeus#s4u',
+            link: 'https://github.com/GhostPack/Rubeus#s4u',
+        },
+        {
+            label: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+            link: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+        },
+        {
+            label: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+            link: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+        },
+        {
+            label: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+            link: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+        },
+        {
+            label: 'https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8',
+            link: 'https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8',
+        },
+        {
+            label: 'https://github.com/eladshamir/Whisker',
+            link: 'https://github.com/eladshamir/Whisker',
+        },
+        {
+            label: 'https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab',
+            link: 'https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab',
+        },
+        {
+            label: 'https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf',
+            link: 'https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf',
+        },
+        {
+            label: 'https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/',
+            link: 'https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/',
+        },
+        {
+            label: 'https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53',
+            link: 'https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53',
+        },
+        {
+            label: 'https://support.microsoft.com/en-us/topic/kb5008383-active-directory-permissions-updates-cve-2021-42291-536d5555-ffba-4248-a60e-d6cbc849cde1',
+            link: 'https://support.microsoft.com/en-us/topic/kb5008383-active-directory-permissions-updates-cve-2021-42291-536d5555-ffba-4248-a60e-d6cbc849cde1',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/fb7c101d-ec8b-4fbf-bca8-7d7c2d747d0c',
+            link: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/fb7c101d-ec8b-4fbf-bca8-7d7c2d747d0c',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5',
+            link: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers',
+            link: 'https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='http://www.selfadsi.org/deep-inside/ad-security-descriptors.htm'>
-                http://www.selfadsi.org/deep-inside/ad-security-descriptors.htm
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://eladshamir.com/2019/01/28/Wagging-the-Dog.html'>
-                https://eladshamir.com/2019/01/28/Wagging-the-Dog.html
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus#s4u'>
-                https://github.com/GhostPack/Rubeus#s4u
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff'>
-                https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.harmj0y.net/redteaming/another-word-on-delegation/'>
-                https://blog.harmj0y.net/redteaming/another-word-on-delegation/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/Kevin-Robertson/Powermad#new-machineaccount'>
-                https://github.com/Kevin-Robertson/Powermad#new-machineaccount
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8'>
-                https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/eladshamir/Whisker'>
-                https://github.com/eladshamir/Whisker
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab'>
-                https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf'>
-                https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/'>
-                https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53'>
-                https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://support.microsoft.com/en-us/topic/kb5008383-active-directory-permissions-updates-cve-2021-42291-536d5555-ffba-4248-a60e-d6cbc849cde1'>
-                https://support.microsoft.com/en-us/topic/kb5008383-active-directory-permissions-updates-cve-2021-42291-536d5555-ffba-4248-a60e-d6cbc849cde1
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/fb7c101d-ec8b-4fbf-bca8-7d7c2d747d0c'>
-                https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/fb7c101d-ec8b-4fbf-bca8-7d7c2d747d0c
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5'>
-                https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers'>
-                https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-identifiers
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

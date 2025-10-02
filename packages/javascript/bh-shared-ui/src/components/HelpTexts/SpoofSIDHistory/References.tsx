@@ -15,73 +15,77 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['SpoofSIDHistory'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'Microsoft AD Trust Technical Documentation',
+            link: 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc755321(v=ws.10)',
+        },
+        {
+            label: 'How SID History can be used to elevate privileges',
+            link: 'https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc755321(v=ws.10)#how-sid-history-can-be-used-to-elevate-privileges',
+        },
+        {
+            label: 'Active Directory forest trusts part 1 - How does SID filtering work?',
+            link: 'https://dirkjanm.io/active-directory-forest-trusts-part-one-how-does-sid-filtering-work/',
+        },
+        {
+            label: 'T1134.005: Access Token Manipulation: SID-History Injection',
+            link: 'https://attack.mitre.org/techniques/T1134/005/',
+        },
+        {
+            label: 'T1558: Steal or Forge Kerberos Tickets',
+            link: 'https://attack.mitre.org/techniques/T1558/',
+        },
+        {
+            label: 'T1550.003: Use Alternate Authentication Material: Pass the Ticket',
+            link: 'https://attack.mitre.org/techniques/T1550/003/',
+        },
+        {
+            label: 'Sneaky Active Directory Persistence #14: SID History',
+            link: 'https://adsecurity.org/?p=1772',
+        },
+        {
+            label: 'Add-ADDBSidHistory',
+            link: 'https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Add-ADDBSidHistory.md',
+        },
+        {
+            label: 'Rubeus',
+            link: 'https://github.com/GhostPack/Rubeus',
+        },
+        {
+            label: 'ticketer.py',
+            link: 'https://github.com/fortra/impacket/blob/master/examples/ticketer.py',
+        },
+        {
+            label: 'The Hacker Recipes: SID History',
+            link: 'https://www.thehacker.recipes/ad/persistence/sid-history',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc755321(v=ws.10)'>
-                Microsoft AD Trust Technical Documentation
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc755321(v=ws.10)#how-sid-history-can-be-used-to-elevate-privileges'>
-                How SID History can be used to elevate privileges
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://dirkjanm.io/active-directory-forest-trusts-part-one-how-does-sid-filtering-work/'>
-                Active Directory forest trusts part 1 - How does SID filtering work?
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://attack.mitre.org/techniques/T1134/005/'>
-                T1134.005: Access Token Manipulation: SID-History Injection
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://attack.mitre.org/techniques/T1558/'>
-                T1558: Steal or Forge Kerberos Tickets
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://attack.mitre.org/techniques/T1550/003/'>
-                T1550.003: Use Alternate Authentication Material: Pass the Ticket
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?p=1772'>
-                Sneaky Active Directory Persistence #14: SID History
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Add-ADDBSidHistory.md'>
-                Add-ADDBSidHistory
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus'>
-                Rubeus
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/fortra/impacket/blob/master/examples/ticketer.py'>
-                ticketer.py
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/persistence/sid-history'>
-                The Hacker Recipes: SID History
-            </Link>
-            <br />
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

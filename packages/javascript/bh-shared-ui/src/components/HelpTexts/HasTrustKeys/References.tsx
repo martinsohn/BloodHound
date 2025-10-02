@@ -15,43 +15,57 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['HasTrustKeys'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'SID filter as security boundary between domains? (Part 7) - Trust account attack',
+            link: 'https://blog.improsec.com/tech-blog/sid-filter-as-security-boundary-between-domains-part-7-trust-account-attack-from-trusting-to-trusted',
+        },
+        {
+            label: 'Mimikatz GitHub',
+            link: 'https://github.com/gentilkiwi/mimikatz',
+        },
+        {
+            label: 'krbrelayx GitHub',
+            link: 'https://github.com/dirkjanm/krbrelayx',
+        },
+        {
+            label: 'A Note on Calculating Kerberos Keys for AD Accounts',
+            link: 'https://snovvcrash.rocks/2021/05/21/calculating-kerberos-keys.html',
+        },
+        {
+            label: 'Rubeus GitHub',
+            link: 'https://github.com/GhostPack/Rubeus',
+        },
+        {
+            label: 'Impacket getTGT.py',
+            link: 'https://github.com/fortra/impacket/blob/master/examples/getTGT.py',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.improsec.com/tech-blog/sid-filter-as-security-boundary-between-domains-part-7-trust-account-attack-from-trusting-to-trusted'>
-                SID filter as security boundary between domains? (Part 7) - Trust account attack
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/gentilkiwi/mimikatz'>
-                Mimikatz GitHub
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/dirkjanm/krbrelayx'>
-                krbrelayx GitHub
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://snovvcrash.rocks/2021/05/21/calculating-kerberos-keys.html'>
-                A Note on Calculating Kerberos Keys for AD Accounts
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus'>
-                Rubeus GitHub
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/fortra/impacket/blob/master/examples/getTGT.py'>
-                Impacket getTGT.py
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

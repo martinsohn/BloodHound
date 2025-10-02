@@ -15,21 +15,41 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['WriteOwnerLimitedRights'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://www.hub.trimarcsecurity.com/post/trimarc-whitepaper-owner-or-pwnd',
+            link: 'https://www.hub.trimarcsecurity.com/post/trimarc-whitepaper-owner-or-pwnd',
+        },
+        {
+            label: 'https://github.com/JimSycurity/OwnerOrPwned',
+            link: 'https://github.com/JimSycurity/OwnerOrPwned',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.hub.trimarcsecurity.com/post/trimarc-whitepaper-owner-or-pwnd'>
-                https://www.hub.trimarcsecurity.com/post/trimarc-whitepaper-owner-or-pwnd
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/JimSycurity/OwnerOrPwned'>
-                https://github.com/JimSycurity/OwnerOrPwned
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

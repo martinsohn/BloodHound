@@ -16,13 +16,19 @@
 
 import { Box, Link } from '@mui/material';
 import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['ADCSESC4'] || [];
     const references = [
-        {
-            label: 'Steal or Forge Authentication Certificates',
-            link: 'https://attack.mitre.org/techniques/T1649/',
-        },
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
         {
             label: 'Vulnerable Certificate Template Access Control - ESC4',
             link: 'https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/ad-certificates/domain-escalation#vulnerable-certificate-template-access-control-esc4',

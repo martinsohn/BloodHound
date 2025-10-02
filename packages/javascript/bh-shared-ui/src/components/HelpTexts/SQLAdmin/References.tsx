@@ -15,42 +15,53 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['SQLAdmin'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/NetSPI/PowerUpSQL/wiki',
+            link: 'https://github.com/NetSPI/PowerUpSQL/wiki',
+        },
+        {
+            label: 'https://www.slideshare.net/nullbind/powerupsql-2018-blackhat-usa-arsenal-presentation',
+            link: 'https://www.slideshare.net/nullbind/powerupsql-2018-blackhat-usa-arsenal-presentation',
+        },
+        {
+            label: 'https://sqlwiki.netspi.com/attackQueries/executingOSCommands/#sqlserver',
+            link: 'https://sqlwiki.netspi.com/attackQueries/executingOSCommands/#sqlserver',
+        },
+        {
+            label: 'https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017',
+            link: 'https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017',
+        },
+        {
+            label: 'https://blog.netspi.com/finding-sensitive-data-domain-sql-servers-using-powerupsql/',
+            link: 'https://blog.netspi.com/finding-sensitive-data-domain-sql-servers-using-powerupsql/',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/NetSPI/PowerUpSQL/wiki'>
-                https://github.com/NetSPI/PowerUpSQL/wiki
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.slideshare.net/nullbind/powerupsql-2018-blackhat-usa-arsenal-presentation'>
-                https://www.slideshare.net/nullbind/powerupsql-2018-blackhat-usa-arsenal-presentation
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://sqlwiki.netspi.com/attackQueries/executingOSCommands/#sqlserver'>
-                https://sqlwiki.netspi.com/attackQueries/executingOSCommands/#sqlserver
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017'>
-                https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/configure-windows-service-accounts-and-permissions?view=sql-server-2017
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.netspi.com/finding-sensitive-data-domain-sql-servers-using-powerupsql/'>
-                https://blog.netspi.com/finding-sensitive-data-domain-sql-servers-using-powerupsql/
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

@@ -15,24 +15,41 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['CanRDP'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://michael-eder.net/post/2018/native_rdp_pass_the_hash/',
+            link: 'https://michael-eder.net/post/2018/native_rdp_pass_the_hash/',
+        },
+        {
+            label: 'https://www.kali.org/penetration-testing/passing-hash-remote-desktop/',
+            link: 'https://www.kali.org/penetration-testing/passing-hash-remote-desktop/',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://michael-eder.net/post/2018/native_rdp_pass_the_hash/'>
-                https://michael-eder.net/post/2018/native_rdp_pass_the_hash/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.kali.org/penetration-testing/passing-hash-remote-desktop/'>
-                https://www.kali.org/penetration-testing/passing-hash-remote-desktop/
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

@@ -15,53 +15,61 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['ReadGMSAPassword'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://www.dsinternals.com/en/retrieving-cleartext-gmsa-passwords-from-active-directory/',
+            link: 'https://www.dsinternals.com/en/retrieving-cleartext-gmsa-passwords-from-active-directory/',
+        },
+        {
+            label: 'https://www.powershellgallery.com/packages/DSInternals/',
+            link: 'https://www.powershellgallery.com/packages/DSInternals/',
+        },
+        {
+            label: 'https://github.com/markgamache/gMSA/tree/master/PSgMSAPwd',
+            link: 'https://github.com/markgamache/gMSA/tree/master/PSgMSAPwd',
+        },
+        {
+            label: 'https://adsecurity.org/?p=36',
+            link: 'https://adsecurity.org/?p=36',
+        },
+        {
+            label: 'https://adsecurity.org/?p=2535',
+            link: 'https://adsecurity.org/?p=2535',
+        },
+        {
+            label: 'https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4662',
+            link: 'https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4662',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/readgmsapassword',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/readgmsapassword',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.dsinternals.com/en/retrieving-cleartext-gmsa-passwords-from-active-directory/'>
-                https://www.dsinternals.com/en/retrieving-cleartext-gmsa-passwords-from-active-directory/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.powershellgallery.com/packages/DSInternals/'>
-                https://www.powershellgallery.com/packages/DSInternals/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/markgamache/gMSA/tree/master/PSgMSAPwd'>
-                https://github.com/markgamache/gMSA/tree/master/PSgMSAPwd
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?p=36'>
-                https://adsecurity.org/?p=36
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?p=2535'>
-                https://adsecurity.org/?p=2535
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4662'>
-                https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4662
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/readgmsapassword'>
-                https://www.thehacker.recipes/ad/movement/dacl/readgmsapassword
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

@@ -15,73 +15,73 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['WriteAccountRestrictions'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://dirkjanm.io/abusing-forgotten-permissions-on-precreated-computer-objects-in-active-directory/',
+            link: 'https://dirkjanm.io/abusing-forgotten-permissions-on-precreated-computer-objects-in-active-directory/',
+        },
+        {
+            label: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+            link: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+        },
+        {
+            label: 'https://github.com/GhostPack/Rubeus#s4u',
+            link: 'https://github.com/GhostPack/Rubeus#s4u',
+        },
+        {
+            label: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+            link: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+        },
+        {
+            label: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+            link: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+        },
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+            link: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/domain-settings/machineaccountquota',
+            link: 'https://www.thehacker.recipes/ad/movement/domain-settings/machineaccountquota',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd',
+            link: 'https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://dirkjanm.io/abusing-forgotten-permissions-on-precreated-computer-objects-in-active-directory/'>
-                https://dirkjanm.io/abusing-forgotten-permissions-on-precreated-computer-objects-in-active-directory/
-            </Link>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://eladshamir.com/2019/01/28/Wagging-the-Dog.html'>
-                https://eladshamir.com/2019/01/28/Wagging-the-Dog.html
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus#s4u'>
-                https://github.com/GhostPack/Rubeus#s4u
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff'>
-                https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.harmj0y.net/redteaming/another-word-on-delegation/'>
-                https://blog.harmj0y.net/redteaming/another-word-on-delegation/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/Kevin-Robertson/Powermad#new-machineaccount'>
-                https://github.com/Kevin-Robertson/Powermad#new-machineaccount
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.thehacker.recipes/ad/movement/dacl'>
-                https://www.thehacker.recipes/ad/movement/dacl
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/domain-settings/machineaccountquota'>
-                https://www.thehacker.recipes/ad/movement/domain-settings/machineaccountquota
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd'>
-                https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

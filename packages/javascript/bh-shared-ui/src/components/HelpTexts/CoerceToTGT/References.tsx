@@ -15,75 +15,77 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['CoerceToTGT'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'Not A Security Boundary: Breaking Forest Trusts',
+            link: 'https://posts.specterops.io/not-a-security-boundary-breaking-forest-trusts-cd125829518d',
+        },
+        {
+            label: 'Hunting in Active Directory: Unconstrained Delegation & Forests Trusts',
+            link: 'https://posts.specterops.io/hunting-in-active-directory-unconstrained-delegation-forests-trusts-71f2b33688e1',
+        },
+        {
+            label: 'Abusing Users Configured with Unconstrained Delegation',
+            link: 'https://exploit.ph/user-constrained-delegation.html',
+        },
+        {
+            label: '(RBCD) Resource-based constrained',
+            link: 'https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd',
+        },
+        {
+            label: 'Windows Coerced Authentication Methods',
+            link: 'https://github.com/p0dalirius/windows-coerced-authentication-methods',
+        },
+        {
+            label: 'Rubeus',
+            link: 'https://github.com/GhostPack/Rubeus',
+        },
+        {
+            label: 'SpoolSample',
+            link: 'https://github.com/leechristensen/SpoolSample',
+        },
+        {
+            label: 'mimikatz',
+            link: 'https://github.com/gentilkiwi/mimikatz',
+        },
+        {
+            label: 'printerbug.py',
+            link: 'https://github.com/dirkjanm/krbrelayx/blob/master/printerbug.py',
+        },
+        {
+            label: 'ticketConverter.py',
+            link: 'https://github.com/fortra/impacket/blob/master/examples/ticketConverter.py',
+        },
+        {
+            label: 'secretsdump.py',
+            link: 'https://github.com/fortra/impacket/blob/master/examples/secretsdump.py',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/not-a-security-boundary-breaking-forest-trusts-cd125829518d'>
-                Not A Security Boundary: Breaking Forest Trusts
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/hunting-in-active-directory-unconstrained-delegation-forests-trusts-71f2b33688e1'>
-                Hunting in Active Directory: Unconstrained Delegation & Forests Trusts
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://exploit.ph/user-constrained-delegation.html'>
-                Abusing Users Configured with Unconstrained Delegation
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd'>
-                (RBCD) Resource-based constrained
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/p0dalirius/windows-coerced-authentication-methods'>
-                Windows Coerced Authentication Methods
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus'>
-                Rubeus
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/leechristensen/SpoolSample'>
-                SpoolSample
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/gentilkiwi/mimikatz'>
-                mimikatz
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/dirkjanm/krbrelayx/blob/master/printerbug.py'>
-                printerbug.py
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/fortra/impacket/blob/master/examples/ticketConverter.py'>
-                ticketConverter.py
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/fortra/impacket/blob/master/examples/secretsdump.py'>
-                secretsdump.py
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

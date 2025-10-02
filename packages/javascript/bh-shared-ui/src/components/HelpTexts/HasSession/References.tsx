@@ -14,47 +14,62 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
-import { Box, Link, Typography } from '@mui/material';
-import { FC } from 'react';
+import { Box, Link } from '@mui/material';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['HasSession'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'http://blog.gentilkiwi.com/mimikatz',
+            link: 'http://blog.gentilkiwi.com/mimikatz',
+        },
+        {
+            label: 'https://github.com/gentilkiwi/mimikatz',
+            link: 'https://github.com/gentilkiwi/mimikatz',
+        },
+        {
+            label: 'https://adsecurity.org/?page_id=1821',
+            link: 'https://adsecurity.org/?page_id=1821',
+        },
+        {
+            label: 'https://attack.mitre.org/wiki/Credential_Access',
+            link: 'https://attack.mitre.org/wiki/Credential_Access',
+        },
+        {
+            label: 'https://www.exploit-db.com/docs/english/13054-security-implications-of-windows-access-tokens.pdf',
+            link: 'https://www.exploit-db.com/docs/english/13054-security-implications-of-windows-access-tokens.pdf',
+        },
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Invoke-TokenManipulation.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Invoke-TokenManipulation.ps1',
+        },
+        {
+            label: 'https://attack.mitre.org/wiki/Technique/T1134',
+            link: 'https://attack.mitre.org/wiki/Technique/T1134',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Typography variant='body1'>Gathering Credentials</Typography>
-            <Link target='_blank' rel='noopener noreferrer' href='http://blog.gentilkiwi.com/mimikatz'>
-                http://blog.gentilkiwi.com/mimikatz
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/gentilkiwi/mimikatz'>
-                https://github.com/gentilkiwi/mimikatz
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?page_id=1821'>
-                https://adsecurity.org/?page_id=1821
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://attack.mitre.org/wiki/Credential_Access'>
-                https://attack.mitre.org/wiki/Credential_Access
-            </Link>
-
-            <Typography variant='body1'>Token Impersonation</Typography>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.exploit-db.com/docs/english/13054-security-implications-of-windows-access-tokens.pdf'>
-                https://www.exploit-db.com/docs/english/13054-security-implications-of-windows-access-tokens.pdf
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Invoke-TokenManipulation.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Invoke-TokenManipulation.ps1
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://attack.mitre.org/wiki/Technique/T1134'>
-                https://attack.mitre.org/wiki/Technique/T1134
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

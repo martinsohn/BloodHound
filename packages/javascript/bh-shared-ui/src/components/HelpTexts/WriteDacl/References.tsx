@@ -15,184 +15,141 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['WriteDacl'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+            link: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+        },
+        {
+            label: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+            link: 'https://eladshamir.com/2019/01/28/Wagging-the-Dog.html',
+        },
+        {
+            label: 'https://github.com/GhostPack/Rubeus#s4u',
+            link: 'https://github.com/GhostPack/Rubeus#s4u',
+        },
+        {
+            label: 'https://github.com/n00py/DCSync',
+            link: 'https://github.com/n00py/DCSync',
+        },
+        {
+            label: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+            link: 'https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff',
+        },
+        {
+            label: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+            link: 'https://blog.harmj0y.net/redteaming/another-word-on-delegation/',
+        },
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+            link: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+        },
+        {
+            label: 'https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8',
+            link: 'https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8',
+        },
+        {
+            label: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+            link: 'https://github.com/Kevin-Robertson/Powermad#new-machineaccount',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/addmember',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/addmember',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/targeted-kerberoasting',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/targeted-kerberoasting',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/group-policies',
+            link: 'https://www.thehacker.recipes/ad/movement/group-policies',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/kerberos/shadow-credentials',
+            link: 'https://www.thehacker.recipes/ad/movement/kerberos/shadow-credentials',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+            link: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd',
+            link: 'https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/grant-rights',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/grant-rights',
+        },
+        {
+            label: 'https://github.com/eladshamir/Whisker',
+            link: 'https://github.com/eladshamir/Whisker',
+        },
+        {
+            label: 'https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab',
+            link: 'https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab',
+        },
+        {
+            label: 'https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf',
+            link: 'https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf',
+        },
+        {
+            label: 'https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/',
+            link: 'https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/',
+        },
+        {
+            label: 'https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53',
+            link: 'https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+            link: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+        },
+        {
+            label: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+            link: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+        },
+        {
+            label: 'https://github.com/CravateRouge/bloodyAD',
+            link: 'https://github.com/CravateRouge/bloodyAD',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=z8thoG7gPd0'>
-                https://www.youtube.com/watch?v=z8thoG7gPd0
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://eladshamir.com/2019/01/28/Wagging-the-Dog.html'>
-                https://eladshamir.com/2019/01/28/Wagging-the-Dog.html
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/GhostPack/Rubeus#s4u'>
-                https://github.com/GhostPack/Rubeus#s4u
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/n00py/DCSync'>
-                https://github.com/n00py/DCSync
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff'>
-                https://gist.github.com/HarmJ0y/224dbfef83febdaf885a8451e40d52ff
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.harmj0y.net/redteaming/another-word-on-delegation/'>
-                https://blog.harmj0y.net/redteaming/another-word-on-delegation/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/Kevin-Robertson/Powermad#new-machineaccount'>
-                https://github.com/Kevin-Robertson/Powermad#new-machineaccount
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8'>
-                https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.activedirectorysecurityinheritance?view=netframework-4.8
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/Kevin-Robertson/Powermad#new-machineaccount'>
-                https://github.com/Kevin-Robertson/Powermad#new-machineaccount
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/addmember'>
-                https://www.thehacker.recipes/ad/movement/dacl/addmember
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/targeted-kerberoasting'>
-                https://www.thehacker.recipes/ad/movement/dacl/targeted-kerberoasting
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/group-policies'>
-                https://www.thehacker.recipes/ad/movement/group-policies
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword'>
-                https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/kerberos/shadow-credentials'>
-                https://www.thehacker.recipes/ad/movement/kerberos/shadow-credentials
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync'>
-                https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd'>
-                https://www.thehacker.recipes/ad/movement/kerberos/delegations/rbcd
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/grant-rights'>
-                https://www.thehacker.recipes/ad/movement/dacl/grant-rights
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/eladshamir/Whisker'>
-                https://github.com/eladshamir/Whisker
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab'>
-                https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf'>
-                https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/'>
-                https://decoder.cloud/2023/11/20/a-deep-dive-in-cert-publishers-group/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53'>
-                https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword'>
-                https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt'>
-                https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/CravateRouge/bloodyAD'>
-                https://github.com/CravateRouge/bloodyAD
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

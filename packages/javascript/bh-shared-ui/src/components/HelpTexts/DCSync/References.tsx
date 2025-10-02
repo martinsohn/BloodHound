@@ -15,28 +15,45 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['DCSync'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://adsecurity.org/?p=1729',
+            link: 'https://adsecurity.org/?p=1729',
+        },
+        {
+            label: 'https://blog.harmj0y.net/redteaming/mimikatz-and-dcsync-and-extrasids-oh-my/',
+            link: 'https://blog.harmj0y.net/redteaming/mimikatz-and-dcsync-and-extrasids-oh-my/',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+            link: 'https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?p=1729'>
-                https://adsecurity.org/?p=1729
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://blog.harmj0y.net/redteaming/mimikatz-and-dcsync-and-extrasids-oh-my/'>
-                https://blog.harmj0y.net/redteaming/mimikatz-and-dcsync-and-extrasids-oh-my/
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync'>
-                https://www.thehacker.recipes/ad/movement/credentials/dumping/dcsync
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

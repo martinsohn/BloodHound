@@ -16,13 +16,19 @@
 
 import { Box, Link } from '@mui/material';
 import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['ADCSESC13'] || [];
     const references = [
-        {
-            label: 'Abuse Elevation Control Mechanism',
-            link: 'https://attack.mitre.org/techniques/T1548/',
-        },
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
         {
             label: 'ADCS ESC13 Abuse Technique',
             link: 'https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53',

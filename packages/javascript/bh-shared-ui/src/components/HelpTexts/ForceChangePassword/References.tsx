@@ -15,39 +15,53 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['ForceChangePassword'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+            link: 'https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1',
+        },
+        {
+            label: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+            link: 'https://www.youtube.com/watch?v=z8thoG7gPd0',
+        },
+        {
+            label: 'https://www.sixdub.net/?p=579',
+            link: 'https://www.sixdub.net/?p=579',
+        },
+        {
+            label: 'https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4724',
+            link: 'https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4724',
+        },
+        {
+            label: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+            link: 'https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1'>
-                https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.youtube.com/watch?v=z8thoG7gPd0'>
-                https://www.youtube.com/watch?v=z8thoG7gPd0
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://www.sixdub.net/?p=579'>
-                https://www.sixdub.net/?p=579
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4724'>
-                https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4724
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword'>
-                https://www.thehacker.recipes/ad/movement/dacl/forcechangepassword
-            </Link>
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };

@@ -16,9 +16,19 @@
 
 import { Box, Link } from '@mui/material';
 import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['SyncedToEntraUser'] || [];
     const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
         {
             label: 'What is Password Hybrid Sync',
             link: 'https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs',

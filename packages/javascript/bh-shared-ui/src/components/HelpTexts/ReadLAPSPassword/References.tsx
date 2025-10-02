@@ -15,40 +15,53 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { Box, Link } from '@mui/material';
-import { FC } from 'react';
+import React, { FC } from 'react';
+import {
+    edgeTypeToMitreTechnique,
+    formatMitreTechniqueLabel,
+    getMitreTechniqueUrl,
+} from '../../../utils/mitreAttackMappings';
 
 const References: FC = () => {
+    const mitreReferences = edgeTypeToMitreTechnique['ReadLAPSPassword'] || [];
+    const references = [
+        ...mitreReferences.map((technique) => ({
+            label: formatMitreTechniqueLabel(technique),
+            link: getMitreTechniqueUrl(technique.techniqueID),
+        })),
+        {
+            label: 'https://www.specterops.io/assets/resources/an_ace_up_the_sleeve.pdf',
+            link: 'https://www.specterops.io/assets/resources/an_ace_up_the_sleeve.pdf',
+        },
+        {
+            label: 'https://adsecurity.org/?p=3164',
+            link: 'https://adsecurity.org/?p=3164',
+        },
+        {
+            label: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+            link: 'https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword',
+        },
+        {
+            label: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+            link: 'https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt',
+        },
+        {
+            label: 'https://github.com/CravateRouge/bloodyAD',
+            link: 'https://github.com/CravateRouge/bloodyAD',
+        },
+    ];
     return (
         <Box sx={{ overflowX: 'auto' }}>
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://www.specterops.io/assets/resources/an_ace_up_the_sleeve.pdf'>
-                https://www.specterops.io/assets/resources/an_ace_up_the_sleeve.pdf
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://adsecurity.org/?p=3164'>
-                https://adsecurity.org/?p=3164
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword'>
-                https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword
-            </Link>
-            <br />
-            <Link
-                target='_blank'
-                rel='noopener noreferrer'
-                href='https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt'>
-                https://github.com/xpn/RandomTSScripts/tree/master/lapsv2decrypt
-            </Link>
-            <br />
-            <Link target='_blank' rel='noopener noreferrer' href='https://github.com/CravateRouge/bloodyAD'>
-                https://github.com/CravateRouge/bloodyAD
-            </Link>
-            <br />
+            {references.map((reference) => {
+                return (
+                    <React.Fragment key={reference.link}>
+                        <Link target='_blank' rel='noopener noreferrer' href={reference.link}>
+                            {reference.label}
+                        </Link>
+                        <br />
+                    </React.Fragment>
+                );
+            })}
         </Box>
     );
 };
