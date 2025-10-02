@@ -28,6 +28,7 @@ export * from './freeIconsList';
 export * from './icons';
 export * from './jobs';
 export * from './luxon';
+export * from './mitreAttackMappings';
 export * from './numberFormatting';
 export * from './object';
 export * from './parseItemId';
